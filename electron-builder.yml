@@ -1,0 +1,32 @@
+appId: com.dramastudio.app
+productName: 短剧工坊
+copyright: Copyright © 2026 短剧工坊
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: DramaStudio-${version}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 短剧工坊
+  uninstallDisplayName: 短剧工坊
+  deleteAppDataOnUninstall: false
+  language: '2052'

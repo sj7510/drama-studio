@@ -1,0 +1,29 @@
+:root {
+  --color-primary: #3b6fe0;
+  --color-primary-hover: #2f5fcb;
+  --color-primary-soft: #edf2fe;
+  --color-text: #1b1f24;
+  --color-text-secondary: #667085;
+  --color-text-muted: #98a2b3;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fafbfc;
+  --color-border: #e7e9ee;
+  --color-border-strong: #d5d9e0;
+  --color-danger: #d9483b;
+  --color-danger-soft: #fbeae8;
+  --color-success: #2e9e6b;
+  --color-success-soft: #e7f6ee;
+  --color-warning: #c8811a;
+  --color-warning-soft: #fdf3e2;
+
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --shadow-segment: 0 1px 2px rgba(16, 24, 40, 0.08);
+
+  --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --sidebar-width: 176px;
+}

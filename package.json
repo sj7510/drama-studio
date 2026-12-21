@@ -1,0 +1,32 @@
+{
+  "name": "drama-studio",
+  "version": "0.1.0",
+  "description": "短剧工坊 - AI 短剧工作计划管理工具",
+  "main": "./out/main/index.js",
+  "license": "MIT",
+  "author": "drama-studio",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "test": "vitest run",
+    "build:win": "electron-vite build && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-router": "^4.5.0",
+    "vue-tsc": "^3.4.4"
+  }
+}
