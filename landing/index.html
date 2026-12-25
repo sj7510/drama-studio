@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>短剧工坊 · AI 短剧制作团队的本地进度工作台</title>
+<meta name="description" content="短剧工坊（DramaStudio）是一款面向 AI 短剧制作团队的 Windows 桌面进度管理工具：项目、剧集、分工、整剧四项工作与综合进度，本地离线运行，SQLite 存储。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b6fe0'/%3E%3Cpath d='M11 9.5v13l11-6.5-11-6.5z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 9.5v13l11-6.5-11-6.5z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text">短剧工坊<small>DramaStudio</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#features">功能</a>
+      <a href="#workflow">流程</a>
+      <a href="#progress">进度算法</a>
+      <a href="#tech">技术栈</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm" type="button" data-download>获取安装包</button>
+      <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Windows 桌面端 · 本地离线运行</p>
+        <h1>把一部短剧的进度<br />管成一张看得懂的<em>表</em></h1>
+        <p class="lead">
+          短剧工坊是为 AI 短剧制作团队做的本地进度工作台。项目、剧集、分工、整剧四项工作，
+          跑在同一条时间线上——不再靠聊天记录和表格拼接进度。
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" data-download>获取 Windows 安装包</button>
+          <a class="btn btn-ghost" href="#features">看看能做什么</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>19</strong><span>项自动化测试</span></li>
+          <li><strong>0</strong><span>运行时依赖</span></li>
+          <li><strong>500</strong><span>单项目剧集上限</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar">
+            <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+            <span class="window-title">短剧工坊</span>
+          </div>
+          <div class="window-body">
+            <aside class="mock-nav">
+              <span class="mock-nav-item active">工作台</span>
+              <span class="mock-nav-item">项目</span>
+              <span class="mock-nav-item">成员</span>
+              <span class="mock-nav-item">回收站</span>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-head">
+                <div>
+                  <p class="mock-kicker">进行中</p>
+                  <p class="mock-title">《长夜将明》</p>
+                </div>
+                <span class="badge badge-blue">制作中</span>
+              </div>
+              <div class="mock-stats">
+                <div class="mock-stat">
+                  <span class="mock-stat-label">综合进度</span>
+                  <span class="mock-stat-value">68<small>%</small></span>
+                  <div class="bar"><i style="width:68%"></i></div>
+                </div>
+                <div class="mock-stat">
+                  <span class="mock-stat-label">剧集完成</span>
+                  <span class="mock-stat-value">42<small>/60</small></span>
+                  <div class="bar"><i style="width:70%"></i></div>
+                </div>
+                <div class="mock-stat">
+                  <span class="mock-stat-label">整剧工作</span>
+                  <span class="mock-stat-value">2<small>/4</small></span>
+                  <div class="bar"><i style="width:50%"></i></div>
+                </div>
+              </div>
+              <div class="mock-grid">
+                <span class="cell done">01</span><span class="cell done">02</span><span class="cell done">03</span>
+                <span class="cell done">04</span><span class="cell edit">05</span><span class="cell gen">06</span>
+                <span class="cell gen">07</span><span class="cell rev">08</span><span class="cell todo">09</span>
+                <span class="cell todo">10</span><span class="cell todo">11</span><span class="cell rev">12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap strip-inner">
+      <span>项目全生命周期</span>
+      <span>5 状态剧集看板</span>
+      <span>批量追赶剧集</span>
+      <span>整剧四项工作</span>
+      <span>SQLite 快照备份</span>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="dot"></span>功能</p>
+        <h2>一个工作台，覆盖短剧生产的每个节点</h2>
+        <p class="section-sub">从筹备到交付，进度都以数据说话，而不是靠群里一句「快了」。</p>
+      </header>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M9 4v16"/><path d="M13 9h3M13 13h3"/></svg>
+          </div>
+          <h3>项目管理</h3>
+          <p>剧名、状态（筹备中 / 制作中 / 已暂停 / 已完成）、起止日期、协作成员，一个项目一张卡片。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5M16 4v5"/><path d="M8 14h3M8 17h6"/></svg>
+          </div>
+          <h3>剧集进度</h3>
+          <p>画布 / 生成 / 编辑 / 修订 / 完成 五种状态，单集负责人可指派，按状态一键筛选。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg>
+          </div>
+          <h3>批量操作</h3>
+          <p>一次性追到 60 集、批量指派负责人，不必逐条点开新建。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2.5 2.5L10 5"/><path d="m4 14 2.5 2.5L10 13"/><path d="M13 7h7M13 15h7M13 19h4"/></svg>
+          </div>
+          <h3>整剧工作</h3>
+          <p>剧本、提示词、素材、交付四项整体进度独立跟踪，不再混进单集进度里。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8"/><path d="M18 19a5.2 5.2 0 0 0-2-4"/></svg>
+          </div>
+          <h3>成员管理</h3>
+          <p>成员关联项目与剧集统计，删除成员时负责人自动清空，不会留下孤儿数据。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 4v3M15 4v3"/><path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><path d="M10 12v4M14 12v4"/></svg>
+          </div>
+          <h3>回收站与备份</h3>
+          <p>项目软删除，误删可恢复；内置 SQLite 快照导出，换机器一条命令搬完。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="workflow">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="dot"></span>流程</p>
+        <h2>四步把一部剧跑起来</h2>
+        <p class="section-sub">没有多余的配置步骤，打开软件就开始记录。</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-no">01</span>
+          <h3>新建项目</h3>
+          <p>填剧名、排期、拉成员，项目立即进入看板。</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">02</span>
+          <h3>追赶剧集</h3>
+          <p>一次性生成到目标集数，单集上限 500。</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">03</span>
+          <h3>分工到人</h3>
+          <p>批量指派负责人，按五种状态推进每一集。</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">04</span>
+          <h3>交付归档</h3>
+          <p>整剧四项工作收尾，综合进度自动收敛。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="progress">
+    <div class="wrap progress-wrap">
+      <div class="progress-copy reveal">
+        <p class="eyebrow"><span class="dot"></span>进度算法</p>
+        <h2>综合进度 = 集完成度 80% + 整剧工作 20%</h2>
+        <p class="section-sub">
+          单集推进是主线，剧本、提示词、素材、交付这四项整剧工作同样计入。
+          权重固定、实时计算，不会因为视角不同出现两个数字。
+        </p>
+        <div class="formula">
+          <div class="formula-row">
+            <div class="formula-label"><span>集完成度</span><b>80%</b></div>
+            <div class="bar bar-lg"><i style="width:80%;background:linear-gradient(90deg,#3b6fe0,#6f97ee)"></i></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-label"><span>整剧工作</span><b>20%</b></div>
+            <div class="bar bar-lg"><i style="width:20%;background:linear-gradient(90deg,#2e9e6b,#63c496)"></i></div>
+          </div>
+          <div class="formula-total">
+            <span>合计</span><strong>100%</strong>
+          </div>
+        </div>
+      </div>
+      <div class="progress-panel reveal">
+        <div class="mini-card">
+          <div class="mini-head"><span>剧集状态分布</span><span class="tag">示例项目</span></div>
+          <div class="stacked"><i class="s-done" style="width:42%"></i><i class="s-edit" style="width:18%"></i><i class="s-gen" style="width:20%"></i><i class="s-rev" style="width:12%"></i><i class="s-todo" style="width:8%"></i></div>
+          <ul class="legend">
+            <li><span class="sw s-done"></span>完成</li>
+            <li><span class="sw s-edit"></span>编辑</li>
+            <li><span class="sw s-gen"></span>生成</li>
+            <li><span class="sw s-rev"></span>修订</li>
+            <li><span class="sw s-todo"></span>画布</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="mini-head"><span>整剧工作</span><span class="tag">4 项</span></div>
+          <ul class="checks">
+            <li class="ok">剧本</li>
+            <li class="ok">提示词</li>
+            <li>素材</li>
+            <li>交付</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tech">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="dot"></span>技术栈</p>
+        <h2>轻、稳、不联网</h2>
+        <p class="section-sub">桌面壳、渲染层、数据库全部本地化，制作资料不出这台电脑。</p>
+      </header>
+      <div class="tech-grid">
+        <table class="tech-table reveal">
+          <thead><tr><th>层</th><th>技术</th></tr></thead>
+          <tbody>
+            <tr><td>桌面壳</td><td>Electron 45（内置 Node 24）</td></tr>
+            <tr><td>构建</td><td>electron-vite 6 + Vite 7</td></tr>
+            <tr><td>渲染层</td><td>Vue 3.5 + TypeScript + vue-router 4</td></tr>
+            <tr><td>数据库</td><td>node:sqlite（Electron 内置，同步 API）</td></tr>
+            <tr><td>打包</td><td>electron-builder 26（NSIS 安装包）</td></tr>
+            <tr><td>测试</td><td>Vitest + 真实 SQLite 集成测试</td></tr>
+          </tbody>
+        </table>
+        <div class="tech-side">
+          <div class="tech-note reveal">
+            <h3>数据就在本机</h3>
+            <p>所有数据存在 <code>%APPDATA%\DramaStudio\data.db</code>，首次启动自动创建。卸载软件不会删除数据。</p>
+          </div>
+          <div class="tech-note reveal">
+            <h3>备份是一个文件</h3>
+            <p>点击「备份数据」导出 SQLite 快照；恢复时把文件重命名回 <code>data.db</code> 放回目录即可。</p>
+          </div>
+          <div class="tech-note reveal">
+            <h3>无运行时依赖</h3>
+            <p>不依赖外部服务与账号体系，断网也能完成全部进度记录与统计。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="dot"></span>常见问题</p>
+        <h2>上手前想知道的事</h2>
+      </header>
+      <div class="faq reveal">
+        <details open>
+          <summary>需要联网或注册账号吗？</summary>
+          <p>不需要。短剧工坊是本地离线桌面应用，不支持也不必联网，没有账号体系。</p>
+        </details>
+        <details>
+          <summary>支持哪些系统？</summary>
+          <p>当前版本面向 Windows，输出 NSIS 安装包，支持自定义安装目录并创建桌面 / 开始菜单快捷方式。</p>
+        </details>
+        <details>
+          <summary>换电脑后数据怎么迁移？</summary>
+          <p>旧机器关闭软件后复制 <code>%APPDATA%\DramaStudio\data.db</code>；新机器安装并首次打开一次，关闭后覆盖同名文件即可。</p>
+        </details>
+        <details>
+          <summary>一个项目最多多少集？</summary>
+          <p>单项目剧集上限 500。常见短剧体量（60–120 集）留有很大余量。</p>
+        </details>
+        <details>
+          <summary>误删了项目还能找回吗？</summary>
+          <p>可以。项目采用软删除，进入回收站可一键恢复；确认无用后再彻底删除。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner reveal">
+      <div>
+        <h2>让下一次进度汇报，直接截图</h2>
+        <p>安装包为团队内部构建产物，联系项目负责人获取；下载后双击安装即可使用。</p>
+      </div>
+      <button class="btn btn-light" type="button" data-download>获取安装包</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 9.5v13l11-6.5-11-6.5z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text">短剧工坊<small>DramaStudio v0.1.0</small></span>
+    </div>
+    <p class="footer-note">AI 短剧工作计划管理工具 · 本地离线运行 · SQLite 存储</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./assets/app.js"></script>
+</body>
+</html>
